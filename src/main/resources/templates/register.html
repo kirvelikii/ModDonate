@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Регистрация — ModDonate</title>
+</head>
+<body>
+
+<h1>Регистрация</h1>
+
+<p th:if="${error}" th:text="${error}"
+   style="color: red"></p>
+
+<form th:action="@{/register}" th:object="${form}"
+      method="post">
+
+    <p>
+        <label>Логин</label><br>
+        <input type="text" th:field="*{username}" required>
+        <span th:errors="*{username}" style="color: red"></span>
+    </p>
+
+    <p>
+        <label>Электронная почта</label><br>
+        <input type="email" th:field="*{email}" required>
+        <span th:errors="*{email}" style="color: red"></span>
+    </p>
+
+    <p>
+        <label>Пароль</label><br>
+        <input type="password" name="password" required>
+        <span th:errors="*{password}" style="color: red"></span>
+    </p>
+
+    <p>
+        <label>Тип аккаунта</label><br>
+        <select th:field="*{role}">
+            <option value="DONOR">Донатер</option>
+            <option value="AUTHOR">Автор модификаций</option>
+        </select>
+        <span th:errors="*{role}" style="color: red"></span>
+    </p>
+
+    <button type="submit">Зарегистрироваться</button>
+
+</form>
+
+<p>Уже есть аккаунт? <a href="/login">Войти</a></p>
+
+<a href="/">На главную</a>
+
+</body>
+</html>

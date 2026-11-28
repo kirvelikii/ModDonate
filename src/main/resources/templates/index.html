@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>ModDonate — Главная</title>
+</head>
+<body>
+
+<h1>ModDonate</h1>
+
+<p>Система учета пожертвований авторам игровых модификаций</p>
+
+<div th:if="${username == null}">
+    <a href="/login">Войти</a>
+    <a href="/register">Зарегистрироваться</a>
+</div>
+
+<div th:if="${username != null}">
+
+    <h2>Добро пожаловать,
+        <span th:text="${username}"></span>!
+    </h2>
+
+    <form th:action="@{/logout}" method="post">
+        <button type="submit">Выйти</button>
+    </form>
+
+</div>
+
+<hr>
+
+<h2>Каталог игровых модификаций</h2>
+
+<p>Скоро здесь появятся игровые модификации.</p>
+
+</body>
+</html>

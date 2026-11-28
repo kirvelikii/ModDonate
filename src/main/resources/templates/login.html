@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Вход — ModDonate</title>
+</head>
+<body>
+
+<h1>Вход в ModDonate</h1>
+
+<p th:if="${param.registered}" style="color: green">
+    Регистрация прошла успешно!
+</p>
+
+<p th:if="${param.error}" style="color: red">
+    Неверный логин или пароль
+</p>
+
+<form th:action="@{/login}" method="post">
+
+    <p>
+        <label>Логин</label><br>
+        <input type="text" name="username" required>
+    </p>
+
+    <p>
+        <label>Пароль</label><br>
+        <input type="password" name="password" required>
+    </p>
+
+    <button type="submit">Войти</button>
+
+</form>
+
+<p>Нет аккаунта? <a href="/register">Регистрация</a></p>
+
+<a href="/">На главную</a>
+
+</body>
+</html>
