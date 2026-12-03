@@ -1,10 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru" xmlns:th="http://www.thymeleaf.org">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Уведомления — ModDonate</title></head>
-<body>
-<nav><a th:href="@{/}">Главная</a> | <a th:href="@{/mods}">Каталог</a> | <a th:href="@{/profiles}">Пользователи</a>
-<span th:if="${socialCounts != null}"> | <a th:href="@{/messages}">Сообщения (<span th:text="${socialCounts.messages()}"></span>)</a> | <a th:href="@{/notifications}">Уведомления (<span th:text="${socialCounts.notices()}"></span>)</a> | <a th:href="@{/dashboard}">Личный кабинет</a></span>
-<span th:unless="${socialCounts != null}"> | <a th:href="@{/login}">Войти</a></span></nav>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title >Уведомления — ModDonate</title><link rel="stylesheet" th:href="@{/css/site.css}" href="/css/site.css"></head><body class="notifications"><header th:replace="~{layout :: nav}"></header><main class="container">
 <h1>Уведомления</h1>
 <form th:action="@{/notifications/read}" method="post" th:if="${socialCounts.notices() > 0}"><button>Отметить все уведомления прочитанными</button></form>
 <p th:if="${#lists.isEmpty(notices)}">Новых событий пока нет.</p>
@@ -13,4 +8,4 @@
 <p><a th:href="${notice.link()}" th:text="${notice.text()}"></a></p>
 <small th:text="${#temporals.format(notice.createdAt(), 'dd.MM.yyyy HH:mm')}"></small><hr>
 </article>
-</body></html>
+</main><footer th:replace="~{layout :: footer}"></footer></body></html>

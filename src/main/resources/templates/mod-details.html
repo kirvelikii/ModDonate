@@ -1,44 +1,33 @@
 <!DOCTYPE html>
-<html lang="ru" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title th:text="${modification.title} + ' — ModDonate'">ModDonate</title>
-</head>
-<body>
-<nav><a th:href="@{/}">Главная</a> | <a th:href="@{/mods}">Каталог</a> | <a th:href="@{/profiles}">Пользователи</a>
-<span th:if="${socialCounts != null}"> | <a th:href="@{/messages}">Сообщения (<span th:text="${socialCounts.messages()}"></span>)</a> | <a th:href="@{/notifications}">Уведомления (<span th:text="${socialCounts.notices()}"></span>)</a> | <a th:href="@{/favorites}">Избранное</a> | <a th:href="@{/dashboard}">Личный кабинет</a></span>
-<span th:unless="${socialCounts != null}"> | <a th:href="@{/login}">Войти</a></span></nav>
-
-<h1 th:text="${modification.title}"></h1>
-<p th:if="${editSuccess}" th:text="${editSuccess}" style="color: green"></p>
-<p th:if="${canManageMedia}"><a th:href="@{/author/mods/{id}/edit(id=${modification.id})}">Редактировать модификацию</a></p>
-<p>Игра: <strong th:text="${modification.game.name}"></strong></p>
-<p>Автор: <a th:href="@{/profiles/{id}(id=${modification.author.id})}" th:text="${modification.author.username}"></a></p>
-<p th:if="${canDonate}"><a th:href="@{/messages/{id}(id=${modification.author.id})}">Написать автору</a></p>
-<p th:if="${canManageMedia}"><a th:href="@{/author/mods/{id}/media(id=${modification.id})}">Управление файлами и изображениями</a></p>
-<section th:unless="${#lists.isEmpty(mediaImages)}">
-    <h2>Изображения</h2>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title th:text="${modification.title} + ' — ModDonate'">Модификация — ModDonate</title><link rel="stylesheet" th:href="@{/css/site.css}" href="/css/site.css"></head><body class="project"><header th:replace="~{layout :: nav}"></header><main class="container">
+<a class="back" th:href="@{/mods}">← В каталог</a><div class="project-header" id="overview"><div><span class="tag" th:text="${modification.game.name}"></span><h1 th:text="${modification.title}"></h1><p>Автор: <a th:href="@{/profiles/{id}(id=${modification.author.id})}" th:text="${modification.author.username}"></a></p></div><div class="actions"><form th:if="${community.loggedIn()}" th:action="@{/community/mods/{id}/favorite(id=${community.id()})}" method="post"><input type="hidden" name="add" th:value="${!community.favorite()}"><button class="secondary" th:text="${community.favorite() ? 'Убрать из избранного' : 'Добавить в избранное'}"></button></form><a class="btn secondary" th:if="${canDonate}" th:href="@{/messages/{id}(id=${modification.author.id})}">Написать автору</a></div></div><p class="alert success" th:if="${editSuccess}" th:text="${editSuccess}"></p><p class="alert error" th:if="${communityError}" th:text="${communityError}"></p><div class="actions manager-bar" th:if="${canManageMedia}"><a class="btn secondary" th:href="@{/author/mods/{id}/edit(id=${modification.id})}">Редактировать</a><a class="btn secondary" th:href="@{/author/mods/{id}/media(id=${modification.id})}">Управление файлами и изображениями</a></div><div class="project-tabs"><a href="#description">Описание</a><a href="#files">Файлы</a><a th:href="@{/community/mods/{id}(id=${modification.id})}">Дневник разработки ↗</a><a href="#reviews">Отзывы</a><a href="#comments">Комментарии</a></div><div class="project-grid"><div class="project-content"><section class="panel gallery" th:unless="${#lists.isEmpty(mediaImages)}">
+    <h2>Скриншоты</h2><div class="gallery-grid">
     <a th:each="imageId : ${mediaImages}" th:href="@{/media/files/{id}(id=${imageId})}">
-        <img th:src="@{/media/files/{id}(id=${imageId})}" alt="Скриншот модификации" style="max-width:320px;max-height:220px;object-fit:contain" loading="lazy">
+        <img th:src="@{/media/files/{id}(id=${imageId})}" alt="Скриншот модификации" loading="lazy">
     </a>
-</section>
-<p><a th:href="@{/community/mods/{id}(id=${modification.id})}">Дневник разработки, избранное, комментарии и отзывы</a></p>
-<h2>Описание</h2>
-<p th:text="${modification.description}" style="white-space: pre-wrap"></p>
-
-<h2>Сбор пожертвований</h2>
-<p>Собрано: <strong th:text="${collected}"></strong> ₽</p>
-<p>Цель: <strong th:text="${modification.goalAmount}"></strong> ₽</p>
+</div></section><section class="panel" id="description"><h2>Описание</h2><p class="prose" th:text="${modification.description}"></p></section><section class="panel devlog-link"><div><span class="eyebrow">DEVLOG</span><h2>Дневник разработки</h2><p><span th:text="${#lists.size(community.posts())}"></span> публикаций · новости, планы и обновления</p></div><a class="btn secondary" th:href="@{/community/mods/{id}(id=${modification.id})}">Читать дневник →</a></section><section class="panel" id="files"><h2>Файлы модификации</h2>
+<p th:if="${#lists.isEmpty(mediaFiles)}">Опубликованных файлов пока нет.</p>
+<article class="file-row" th:each="item : ${mediaFiles}">
+    <h3 th:text="${item.name()}"></h3>
+    <p th:unless="${#strings.isEmpty(item.versionLabel())}">Версия: <span th:text="${item.versionLabel()}"></span></p>
+    <p th:text="${item.description()}"></p>
+    <p><span th:text="${item.sizeBytes()}"></span> байт · <span th:text="${item.accessLabel()}"></span></p>
+    <a class="btn secondary" th:if="${item.allowed()}" th:href="@{/media/files/{id}(id=${item.id()})}">Скачать</a>
+    <p class="locked" th:unless="${item.allowed()}">Доступ закрыт. <a th:unless="${authenticated}" th:href="@{/login}">Войти</a></p>
+    
+</article></section></div><aside class="funding panel" id="support"><span class="eyebrow">ПОДДЕРЖКА ПРОЕКТА</span><h2>Сбор пожертвований</h2>
+<div class="funding-big"><span th:text="${collected}"></span> ₽</div><p class="muted">Собрано пожертвований</p>
+<p class="muted">Цель: <strong th:text="${modification.goalAmount}"></strong> ₽</p>
 <progress th:value="${progress}" max="100"></progress>
 <span th:text="${progress} + '%'" ></span>
 <p th:if="${progress == 100}">Цель сбора достигнута!</p>
-<p>Все операции демонстрационные. Реальные деньги не списываются.</p>
+<p class="demo-note">Демо-платежи · реальные деньги не списываются.</p>
 
-<p th:if="${donationSuccess}" th:text="${donationSuccess}" style="color: green"></p>
-<p th:if="${donationError}" th:text="${donationError}" style="color: red"></p>
+<p th:if="${donationSuccess}" th:text="${donationSuccess}" class="alert success"></p>
+<p th:if="${donationError}" th:text="${donationError}" class="alert error"></p>
 
 <div th:if="${canDonate}">
-    <h2>Поддержать автора</h2>
+    <h3>Поддержать автора</h3>
     <form th:action="@{/donations/{id}(id=${modification.id})}"
           th:object="${donationForm}" method="post">
         <p>
@@ -55,16 +44,9 @@
 </div>
 <p th:unless="${authenticated}"><a th:href="@{/login}">Войдите</a>, чтобы поддержать автора.</p>
 <p th:if="${authenticated and !canDonate}">Нельзя поддерживать собственную модификацию.</p>
-<h2>Файлы модификации</h2>
-<p th:if="${#lists.isEmpty(mediaFiles)}">Опубликованных файлов пока нет.</p>
-<article th:each="item : ${mediaFiles}">
-    <h3 th:text="${item.name()}"></h3>
-    <p th:unless="${#strings.isEmpty(item.versionLabel())}">Версия: <span th:text="${item.versionLabel()}"></span></p>
-    <p th:text="${item.description()}"></p>
-    <p><span th:text="${item.sizeBytes()}"></span> байт · <span th:text="${item.accessLabel()}"></span></p>
-    <a th:if="${item.allowed()}" th:href="@{/media/files/{id}(id=${item.id()})}">Скачать</a>
-    <p th:unless="${item.allowed()}">Доступ закрыт. <a th:unless="${authenticated}" th:href="@{/login}">Войти</a></p>
-    <hr>
-</article>
-</body>
-</html>
+</aside></div><section class="panel feedback" id="reviews"><div class="section-heading"><span class="eyebrow">ОЦЕНКИ СООБЩЕСТВА</span><h2>Отзывы</h2></div><p class="alert error" th:if="${communityError}" th:text="${communityError}"></p><p th:if="${community.reviewCount() > 0}">Средняя оценка: <strong th:text="${#numbers.formatDecimal(community.average(),1,1)}"></strong> / 5 · <span th:text="${community.reviewCount()}"></span> отзывов</p><p th:if="${community.reviewCount() == 0}">Отзывов пока нет.</p>
+<form class="feedback-form" th:if="${community.canReview()}" th:action="@{/community/mods/{id}/reviews(id=${community.id()})}" method="post"><label>Оценка <select name="rating" aria-label="Оценка"><option th:each="score : ${#numbers.sequence(1,5)}" th:value="${score}" th:text="${score} + ' ★'" th:selected="${score == community.myRating()}"></option></select></label><p><textarea name="body" maxlength="2000" rows="4" required placeholder="Ваш отзыв о модификации" aria-label="Текст отзыва" th:text="${community.myReview()}"></textarea></p><button>Сохранить отзыв</button><small> Один отзыв на пользователя; повторная отправка обновляет его.</small></form>
+<article class="feedback-item" th:each="entry : ${community.reviews()}"><a th:href="@{/profiles/{id}(id=${entry.userId()})}" th:text="${entry.username()}"></a> · <strong class="rating" th:text="${entry.rating()} + ' / 5'"></strong><p th:text="${entry.body()}" style="white-space:pre-wrap"></p><form th:if="${entry.canDelete()}" th:action="@{/community/mods/{id}/reviews/{entryId}/delete(id=${community.id()},entryId=${entry.id()})}" method="post"><button class="danger small">Удалить отзыв</button></form></article></section><section class="panel feedback" id="comments"><div class="section-heading"><span class="eyebrow">ОБСУЖДЕНИЕ</span><h2>Комментарии</h2></div><p class="alert error" th:if="${communityError}" th:text="${communityError}"></p><p th:unless="${community.loggedIn()}"><a th:href="@{/login}">Войдите</a>, чтобы оставить комментарий или отзыв.</p><form class="feedback-form" th:if="${community.loggedIn()}" th:action="@{/community/mods/{id}/comments(id=${community.id()})}" method="post"><p><textarea name="body" maxlength="2000" rows="3" required placeholder="Комментарий" aria-label="Комментарий"></textarea></p><button>Отправить</button></form><p th:if="${#lists.isEmpty(community.comments())}">Комментариев пока нет.</p>
+<article class="feedback-item" th:each="entry : ${community.comments()}"><a th:href="@{/profiles/{id}(id=${entry.userId()})}" th:text="${entry.username()}"></a> · <small th:text="${#temporals.format(entry.createdAt(), 'dd.MM.yyyy HH:mm')}"></small><p th:text="${entry.body()}" style="white-space:pre-wrap"></p><form th:if="${entry.canDelete()}" th:action="@{/community/mods/{id}/comments/{entryId}/delete(id=${community.id()},entryId=${entry.id()})}" method="post"><button class="danger small">Удалить комментарий</button></form></article>
+</section>
+</main><footer th:replace="~{layout :: footer}"></footer></body></html>

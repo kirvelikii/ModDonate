@@ -1,12 +1,9 @@
 <!DOCTYPE html>
-<html lang="ru" xmlns:th="http://www.thymeleaf.org">
-<head><meta charset="UTF-8"><meta name="referrer" content="no-referrer"><title>Материалы — ModDonate</title></head>
-<body>
-<nav><a th:href="@{/mods/{id}(id=${modificationId})}">Назад к модификации</a> · <a th:href="@{/dashboard}">Личный кабинет</a></nav>
-<h1>Управление файлами и изображениями</h1>
-<p th:if="${mediaSuccess}" th:text="${mediaSuccess}" style="color:green"></p>
-<p th:if="${mediaError}" th:text="${mediaError}" style="color:red"></p>
-<h2>Загрузить файл мода</h2>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title >Файлы и изображения — ModDonate</title><link rel="stylesheet" th:href="@{/css/site.css}" href="/css/site.css"></head><body class="mod-media"><header th:replace="~{layout :: nav}"></header><main class="container">
+<a class="back" th:href="@{/mods/{id}(id=${modificationId})}">← Назад к модификации</a><h1>Управление файлами и изображениями</h1>
+<p th:if="${mediaSuccess}" th:text="${mediaSuccess}" class="alert success"></p>
+<p th:if="${mediaError}" th:text="${mediaError}" class="alert error"></p>
+<div class="upload-grid"><section class="panel"><h2>Загрузить файл мода</h2>
 <p>До 50 МБ, максимум 30 файлов. ZIP, JAR, 7z, RAR, PAK, MCPACK, MCADDON, TAR, GZ.</p>
 <form method="post" enctype="multipart/form-data" th:action="@{/author/mods/{id}/media/upload(id=${modificationId})}">
     <p><label>Файл <input type="file" name="file" accept=".zip,.jar,.7z,.rar,.pak,.mcpack,.mcaddon,.tar,.gz" required></label></p>
@@ -20,14 +17,14 @@
     <p><label>Порог, ₽ (только для режима за сумму) <input name="minimum" type="number" min="1" max="9999999999.99" step="0.01"></label></p>
     <button type="submit">Загрузить файл</button>
 </form>
-<h2>Загрузить изображение</h2>
+</section><section class="panel"><h2>Загрузить изображение</h2>
 <p>PNG или JPEG до 5 МБ, максимум 10 изображений. Первое автоматически станет обложкой.</p>
 <form method="post" enctype="multipart/form-data" th:action="@{/author/mods/{id}/media/upload(id=${modificationId})}">
     <input type="hidden" name="image" value="true">
     <input type="file" name="file" accept="image/png,image/jpeg" required>
     <button type="submit">Загрузить изображение</button>
 </form>
-<h2>Загруженные материалы</h2>
+</section></div><h2>Загруженные материалы</h2>
 <p th:if="${#lists.isEmpty(materials)}">Материалов пока нет.</p>
 <article th:each="item : ${materials}">
     <h3 th:text="${item.originalName}"></h3>
@@ -54,7 +51,7 @@
             <form method="post" th:action="@{/author/mods/{id}/media/{fileId}/rotate(id=${modificationId},fileId=${item.id})}"><button type="submit">Отозвать старую ссылку и создать новую</button></form>
         </div>
     </div>
-    <form method="post" th:action="@{/author/mods/{id}/media/{fileId}/delete(id=${modificationId},fileId=${item.id})}" onsubmit="return confirm('Удалить материал?')"><button type="submit">Удалить</button></form>
+    <form method="post" th:action="@{/author/mods/{id}/media/{fileId}/delete(id=${modificationId},fileId=${item.id})}" onsubmit="return confirm('Удалить материал?')"><button class="danger" type="submit">Удалить</button></form>
     <hr>
 </article>
-</body></html>
+</main><footer th:replace="~{layout :: footer}"></footer></body></html>

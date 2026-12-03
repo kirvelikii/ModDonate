@@ -1,61 +1,24 @@
 <!DOCTYPE html>
-<html lang="ru" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>Новая модификация — ModDonate</title>
-</head>
-<body>
-
-<h1>Добавление модификации</h1>
-
-<p th:if="${error}" th:text="${error}"
-   style="color: red"></p>
-
-<form th:action="@{/author/mods/new}"
-      th:object="${form}" method="post">
-
-    <p>
-        <label>Название модификации</label><br>
-        <input type="text" th:field="*{title}" required>
-        <span th:errors="*{title}" style="color: red"></span>
-    </p>
-
-    <p>
-        <label>Игра</label><br>
-
-        <select th:field="*{gameId}" required>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title >Добавление модификации — ModDonate</title><link rel="stylesheet" th:href="@{/css/site.css}" href="/css/site.css"></head><body class="mod-create"><header th:replace="~{layout :: nav}"></header><main class="container">
+<section class="panel narrow"><h1>Добавление модификации</h1>
+<p th:if="${error}" th:text="${error}" class="alert error"></p>
+<form th:action="@{/author/mods/new}" th:object="${form}" method="post">
+    <p><label for="title">Название</label><br>
+        <input id="title" type="text" th:field="*{title}" maxlength="150" required>
+        <span th:errors="*{title}" class="alert error"></span></p>
+    <p><label for="gameId">Игра</label><br>
+        <select id="gameId" th:field="*{gameId}" required>
             <option value="">Выберите игру</option>
-            <option th:each="game : ${games}"
-                    th:value="${game.id}"
-                    th:text="${game.name}">
-            </option>
-        </select>
-
-        <span th:errors="*{gameId}"
-              style="color: red"></span>
-    </p>
-
-    <p>
-        <label>Описание</label><br>
-        <textarea th:field="*{description}"
-                  rows="6" cols="50" required></textarea>
-        <span th:errors="*{description}"
-              style="color: red"></span>
-    </p>
-
-    <p>
-        <label>Цель сбора (руб.)</label><br>
-        <input type="number" th:field="*{goalAmount}"
-               min="1" step="0.01" required>
-        <span th:errors="*{goalAmount}"
-              style="color: red"></span>
-    </p>
-
+            <option th:each="game : ${games}" th:value="${game.id}" th:text="${game.name}"></option>
+        </select><span th:errors="*{gameId}" class="alert error"></span></p>
+    <p><label for="description">Описание</label><br>
+        <textarea id="description" th:field="*{description}" rows="6" cols="50" maxlength="5000" required></textarea>
+        <span th:errors="*{description}" class="alert error"></span></p>
+    <p><label for="goalAmount">Цель сбора (руб.)</label><br>
+        <input id="goalAmount" type="number" th:field="*{goalAmount}" min="1" max="9999999999.99" step="0.01" required>
+        <span th:errors="*{goalAmount}" class="alert error"></span></p>
+    <p>Укажите цель сбора пожертвований.</p>
     <button type="submit">Создать модификацию</button>
-
 </form>
-
-<p><a href="/mods">Вернуться в каталог</a></p>
-
-</body>
-</html>
+<p><a th:href="@{/mods}">Отмена — в каталог</a></p></section>
+</main><footer th:replace="~{layout :: footer}"></footer></body></html>

@@ -1,23 +1,4 @@
 <!DOCTYPE html>
-<html lang="ru" xmlns:th="http://www.thymeleaf.org">
-<head><meta charset="UTF-8"><title>ModDonate — Главная</title></head>
-<body>
-<nav><a th:href="@{/}">Главная</a> | <a th:href="@{/mods}">Каталог</a> | <a th:href="@{/profiles}">Пользователи</a>
-<span th:if="${socialCounts != null}"> | <a th:href="@{/messages}">Сообщения (<span th:text="${socialCounts.messages()}"></span>)</a> | <a th:href="@{/notifications}">Уведомления (<span th:text="${socialCounts.notices()}"></span>)</a> | <a th:href="@{/favorites}">Избранное</a> | <a th:href="@{/dashboard}">Личный кабинет</a></span>
-<span th:unless="${socialCounts != null}"> | <a th:href="@{/login}">Войти</a></span></nav>
-<h1>ModDonate</h1>
-<p>Система учета пожертвований авторам игровых модификаций</p>
-<div th:if="${username == null}">
-    <a th:href="@{/login}">Войти</a>
-    <a th:href="@{/register}">Зарегистрироваться</a>
-</div>
-<div th:if="${username != null}">
-    <h2>Добро пожаловать, <span th:text="${username}"></span>!</h2>
-    <p><a th:href="@{/dashboard}">Личный кабинет</a></p>
-    <form th:action="@{/logout}" method="post"><button type="submit">Выйти</button></form>
-</div>
-<hr>
-<h2>Каталог игровых модификаций</h2>
-<p><a th:href="@{/mods}">Перейти в каталог модификаций</a></p>
-</body>
-</html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title >Главная — ModDonate</title><link rel="stylesheet" th:href="@{/css/site.css}" href="/css/site.css"></head><body class="home"><header th:replace="~{layout :: nav}"></header><main class="container">
+<section class="hero"><div class="hero-copy"><span class="eyebrow">СООБЩЕСТВО / МОДИФИКАЦИИ / ПОДДЕРЖКА</span><h1>Игры меняются.<br><span class="accent">Поддержи тех, кто их меняет.</span></h1><p>Открывай новые игровые миры, следи за разработкой любимых модов и помогай их авторам создавать больше.</p><div class="actions"><a class="btn" th:href="@{/mods}">Исследовать каталог →</a><a class="btn secondary" th:if="${username == null}" th:href="@{/register}">Создать аккаунт</a><a class="btn secondary" th:if="${username != null}" th:href="@{/dashboard}">Мой кабинет</a></div><p class="muted" th:if="${username != null}">С возвращением, <strong th:text="${username}"></strong>.</p></div><div class="hero-art" aria-hidden="true"><div class="orb"></div><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="hero-symbol">M<span>+</span></div><span class="art-label">BUILD / SHARE / SUPPORT</span></div></section><div class="section-heading"><span class="eyebrow">ВОЗМОЖНОСТИ</span><h2>Больше, чем каталог</h2></div><div class="feature-grid"><article class="panel"><span class="feature-icon">01</span><h3>Открывай модификации</h3><p>Находи интересные проекты, скачивай версии и изучай скриншоты.</p><a th:href="@{/mods}">В каталог →</a></article><article class="panel"><span class="feature-icon">02</span><h3>Поддерживай авторов</h3><p>Участвуй в сборах, открывай бонусные файлы и закрытые публикации.</p><a th:href="@{/mods}">Найти проект →</a></article><article class="panel"><span class="feature-icon">03</span><h3>Будь частью сообщества</h3><p>Общайся с авторами, оставляй отзывы и следи за обновлениями.</p><a th:href="@{/profiles}">Найти пользователей →</a></article></div>
+</main><footer th:replace="~{layout :: footer}"></footer></body></html>

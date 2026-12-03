@@ -1,12 +1,7 @@
 <!DOCTYPE html>
-<html lang="ru" xmlns:th="http://www.thymeleaf.org">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Пользователи — ModDonate</title></head>
-<body>
-<nav><a th:href="@{/}">Главная</a> | <a th:href="@{/mods}">Каталог</a> | <a th:href="@{/profiles}">Пользователи</a>
-<span th:if="${socialCounts != null}"> | <a th:href="@{/messages}">Сообщения (<span th:text="${socialCounts.messages()}"></span>)</a> | <a th:href="@{/notifications}">Уведомления (<span th:text="${socialCounts.notices()}"></span>)</a> | <a th:href="@{/dashboard}">Личный кабинет</a></span>
-<span th:unless="${socialCounts != null}"> | <a th:href="@{/login}">Войти</a></span></nav>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title >Пользователи — ModDonate</title><link rel="stylesheet" th:href="@{/css/site.css}" href="/css/site.css"></head><body class="profiles"><header th:replace="~{layout :: nav}"></header><main class="container">
 <h1>Пользователи</h1>
 <form th:action="@{/profiles}" method="get"><label for="q">Поиск по логину</label> <input id="q" name="q" th:value="${q}" maxlength="50"><button>Найти</button></form>
 <p th:if="${#lists.isEmpty(people)}">Пользователи не найдены.</p>
 <ul><li th:each="person : ${people}"><a th:href="@{/profiles/{id}(id=${person.id()})}" th:text="${person.username()}"></a> · <span th:text="${person.role()}"></span></li></ul>
-</body></html>
+</main><footer th:replace="~{layout :: footer}"></footer></body></html>

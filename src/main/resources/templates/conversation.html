@@ -1,23 +1,18 @@
 <!DOCTYPE html>
-<html lang="ru" xmlns:th="http://www.thymeleaf.org">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Диалог — ModDonate</title></head>
-<body>
-<nav><a th:href="@{/}">Главная</a> | <a th:href="@{/mods}">Каталог</a> | <a th:href="@{/profiles}">Пользователи</a>
-<span th:if="${socialCounts != null}"> | <a th:href="@{/messages}">Сообщения (<span th:text="${socialCounts.messages()}"></span>)</a> | <a th:href="@{/notifications}">Уведомления (<span th:text="${socialCounts.notices()}"></span>)</a> | <a th:href="@{/dashboard}">Личный кабинет</a></span>
-<span th:unless="${socialCounts != null}"> | <a th:href="@{/login}">Войти</a></span></nav>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title >Диалог — ModDonate</title><link rel="stylesheet" th:href="@{/css/site.css}" href="/css/site.css"></head><body class="conversation"><header th:replace="~{layout :: nav}"></header><main class="container">
 <h1>Диалог</h1>
 <p>Собеседник: <a th:href="@{/profiles/{id}(id=${conversation.peer().id()})}" th:text="${conversation.peer().username()}"></a></p>
 <p><a th:href="@{/messages}">Все диалоги</a></p>
 <form th:if="${conversation.unread() > 0}" th:action="@{/messages/{id}/read(id=${conversation.peer().id()})}" method="post"><button>Отметить полученные сообщения прочитанными</button></form>
 <p th:if="${#lists.isEmpty(conversation.messages())}">Начните переписку.</p>
-<article th:each="item : ${conversation.messages()}" th:style="${item.mine()} ? 'margin-left:20%;background:#e5f0ff;padding:12px;color:#17233a' : 'margin-right:20%;background:#eee;padding:12px;color:#222'">
+<div class="chat-log"><article th:each="item : ${conversation.messages()}" class="bubble" th:classappend="${item.mine()} ? ' mine' : ' peer'">
 <strong th:text="${item.mine() ? 'Вы' : conversation.peer().username()}"></strong>
 <small th:text="${#temporals.format(item.createdAt(), 'dd.MM.yyyy HH:mm')}"></small>
 <p th:text="${item.body()}" style="white-space:pre-wrap;overflow-wrap:anywhere"></p>
 <small th:if="${item.mine()}" th:text="${item.read()} ? 'Прочитано' : 'Отправлено'"></small>
-</article>
-<p th:if="${error}" th:text="${error}" style="color:red"></p>
+</article></div>
+<p th:if="${error}" th:text="${error}" class="alert error"></p>
 <form th:action="@{/messages/{id}(id=${conversation.peer().id()})}" method="post">
 <label for="body">Сообщение</label><br><textarea id="body" name="body" rows="4" cols="50" maxlength="2000" required th:text="${draft}"></textarea><br><button>Отправить</button>
 </form>
-</body></html>
+</main><footer th:replace="~{layout :: footer}"></footer></body></html>

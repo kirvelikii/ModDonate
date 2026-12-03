@@ -1,13 +1,6 @@
 <!DOCTYPE html>
-<html lang="ru" xmlns:th="http://www.thymeleaf.org">
-<head><meta charset="UTF-8"><title>Каталог — ModDonate</title></head>
-<body>
-<nav><a th:href="@{/}">Главная</a> | <a th:href="@{/mods}">Каталог</a> | <a th:href="@{/profiles}">Пользователи</a>
-<span th:if="${socialCounts != null}"> | <a th:href="@{/messages}">Сообщения (<span th:text="${socialCounts.messages()}"></span>)</a> | <a th:href="@{/notifications}">Уведомления (<span th:text="${socialCounts.notices()}"></span>)</a> | <a th:href="@{/favorites}">Избранное</a> | <a th:href="@{/dashboard}">Личный кабинет</a></span>
-<span th:unless="${socialCounts != null}"> | <a th:href="@{/login}">Войти</a></span></nav>
-<h1>Каталог игровых модификаций</h1>
-<p th:if="${canCreate}"><a th:href="@{/author/mods/new}">Добавить модификацию</a></p>
-<form th:action="@{/mods}" method="get">
+<html lang="ru" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title >Каталог — ModDonate</title><link rel="stylesheet" th:href="@{/css/site.css}" href="/css/site.css"></head><body class="catalog"><header th:replace="~{layout :: nav}"></header><main class="container">
+<div class="page-heading"><div><span class="eyebrow">DISCOVER / КАТАЛОГ</span><h1>Игровые модификации</h1><p>Найди проект, который хочется поддержать.</p></div><a class="btn" th:if="${canCreate}" th:href="@{/author/mods/new}">+ Добавить модификацию</a></div><form class="filter-bar panel" th:action="@{/mods}" method="get">
     <label for="q">Поиск</label>
     <input id="q" name="q" type="search" th:value="${q}" placeholder="Название или описание">
     <label for="gameId">Игра</label>
@@ -17,18 +10,5 @@
                 th:selected="${game.id == selectedGameId}"></option>
     </select>
     <button type="submit">Найти</button> <a th:href="@{/mods}">Сбросить</a>
-</form>
-<p>Найдено: <span th:text="${#lists.size(mods)}"></span></p>
-<hr>
-<p th:if="${#lists.isEmpty(mods)}">Модификации не найдены.</p>
-<article th:each="modification : ${mods}">
-    <a th:if="${withCover.contains(modification.id)}" th:href="@{/mods/{id}(id=${modification.id})}"><img th:src="@{/media/cover/{id}(id=${modification.id})}" alt="Обложка" style="width:240px;height:135px;object-fit:cover" loading="lazy"></a>
-    <div th:unless="${withCover.contains(modification.id)}" style="width:240px;height:135px;background:#ddd;display:grid;place-items:center">Нет обложки</div>
-    <h2 th:text="${modification.title}"></h2>
-    <p>Игра: <span th:text="${modification.game.name}"></span></p>
-    <p>Автор: <a th:href="@{/profiles/{id}(id=${modification.author.id})}" th:text="${modification.author.username}"></a></p>
-    <p>Цель сбора: <span th:text="${modification.goalAmount}"></span> ₽</p>
-    <a th:href="@{/mods/{id}(id=${modification.id})}">Подробнее</a>
-    <hr>
-</article>
-</body></html>
+</form><p class="muted">Найдено проектов: <strong th:text="${#lists.size(mods)}"></strong></p><p class="empty" th:if="${#lists.isEmpty(mods)}">Модификации не найдены. Попробуйте изменить фильтры.</p><div class="mod-grid"><article class="mod-card" th:each="modification : ${mods}"><a class="cover" th:href="@{/mods/{id}(id=${modification.id})}"><img th:if="${withCover.contains(modification.id)}" th:src="@{/media/cover/{id}(id=${modification.id})}" alt="Обложка" loading="lazy"><div class="cover-placeholder" th:unless="${withCover.contains(modification.id)}"><span>M+</span><small>MODDONATE</small></div></a><div class="mod-card-body"><span class="tag" th:text="${modification.game.name}"></span><h2><a th:href="@{/mods/{id}(id=${modification.id})}" th:text="${modification.title}"></a></h2><p class="muted">Автор: <a th:href="@{/profiles/{id}(id=${modification.author.id})}" th:text="${modification.author.username}"></a></p><p class="excerpt" th:text="${#strings.abbreviate(modification.description,140)}"></p><div class="funding-label"><strong><span th:text="${collectedById.get(modification.id)}"></span> ₽</strong><small>из <span th:text="${modification.goalAmount}"></span> ₽</small></div><progress max="100" th:value="${progressById.get(modification.id)}"></progress><a class="btn secondary" th:href="@{/mods/{id}(id=${modification.id})}">Открыть проект →</a></div></article></div>
+</main><footer th:replace="~{layout :: footer}"></footer></body></html>

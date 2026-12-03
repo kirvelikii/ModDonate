@@ -1,15 +1,10 @@
 <!DOCTYPE html>
-<html lang="ru" xmlns:th="http://www.thymeleaf.org">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Профиль пользователя — ModDonate</title></head>
-<body>
-<nav><a th:href="@{/}">Главная</a> | <a th:href="@{/mods}">Каталог</a> | <a th:href="@{/profiles}">Пользователи</a>
-<span th:if="${socialCounts != null}"> | <a th:href="@{/messages}">Сообщения (<span th:text="${socialCounts.messages()}"></span>)</a> | <a th:href="@{/notifications}">Уведомления (<span th:text="${socialCounts.notices()}"></span>)</a> | <a th:href="@{/dashboard}">Личный кабинет</a></span>
-<span th:unless="${socialCounts != null}"> | <a th:href="@{/login}">Войти</a></span></nav>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title >Профиль пользователя — ModDonate</title><link rel="stylesheet" th:href="@{/css/site.css}" href="/css/site.css"></head><body class="profile"><header th:replace="~{layout :: nav}"></header><main class="container">
 <h1>Профиль пользователя</h1>
-<h2 th:text="${profile.user().username()}"></h2>
+<div class="profile-hero panel"><div class="avatar" th:text="${#strings.substring(profile.user().username(),0,1)}"></div><div><h2 th:text="${profile.user().username()}"></h2>
 <p>Роль: <span th:text="${profile.user().role()}"></span></p>
 <p th:if="${profile.canMessage()}"><a th:href="@{/messages/{id}(id=${profile.user().id()})}">Написать сообщение</a></p>
-<h2>Опубликованные модификации</h2>
+</div></div><h2>Опубликованные модификации</h2>
 <p th:if="${#lists.isEmpty(profile.modifications())}">Модификаций пока нет.</p>
 <ul><li th:each="item : ${profile.modifications()}"><a th:href="@{/mods/{id}(id=${item.id()})}" th:text="${item.title()}"></a> — <span th:text="${item.game()}"></span></li></ul>
-</body></html>
+</main><footer th:replace="~{layout :: footer}"></footer></body></html>

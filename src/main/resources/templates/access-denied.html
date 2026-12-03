@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru" xmlns:th="http://www.thymeleaf.org">
-<head><meta charset="UTF-8"><title>Доступ запрещён — ModDonate</title></head>
-<body><h1>403 — Доступ запрещён</h1><p>У вас нет прав на редактирование этой модификации.</p>
-<a th:href="@{/dashboard}">В личный кабинет</a> | <a th:href="@{/mods}">В каталог</a></body>
-</html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title >Доступ запрещён — ModDonate</title><link rel="stylesheet" th:href="@{/css/site.css}" href="/css/site.css"></head><body class="access-denied"><header th:replace="~{layout :: nav}"></header><main class="container">
+<section class="panel narrow"><h1>403 — Доступ запрещён</h1><p>У вас нет прав на редактирование этой модификации.</p>
+<a th:href="@{/dashboard}">В личный кабинет</a> | <a th:href="@{/mods}">В каталог</a></section>
+</main><footer th:replace="~{layout :: footer}"></footer></body></html>

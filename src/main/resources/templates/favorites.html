@@ -1,5 +1,5 @@
-<!DOCTYPE html><html lang="ru" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><title>Избранное — ModDonate</title></head><body><nav><a th:href="@{/}">Главная</a> | <a th:href="@{/mods}">Каталог</a> | <a th:href="@{/profiles}">Пользователи</a>
-<span th:if="${socialCounts != null}"> | <a th:href="@{/messages}">Сообщения (<span th:text="${socialCounts.messages()}"></span>)</a> | <a th:href="@{/notifications}">Уведомления (<span th:text="${socialCounts.notices()}"></span>)</a> | <a th:href="@{/favorites}">Избранное</a> | <a th:href="@{/dashboard}">Личный кабинет</a></span>
-<span th:unless="${socialCounts != null}"> | <a th:href="@{/login}">Войти</a></span></nav>
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title >Избранное — ModDonate</title><link rel="stylesheet" th:href="@{/css/site.css}" href="/css/site.css"></head><body class="favorites"><header th:replace="~{layout :: nav}"></header><main class="container">
 <h1>Избранные модификации</h1><p th:if="${#lists.isEmpty(favorites)}">Избранное пока пусто.</p>
-<article th:each="item : ${favorites}"><h2><a th:href="@{/mods/{id}(id=${item.id()})}" th:text="${item.title()}"></a></h2><p><span th:text="${item.game()}"></span> · <span th:text="${item.author()}"></span></p><a th:href="@{/community/mods/{id}(id=${item.id()})}">Дневник и отзывы</a><hr></article></body></html>
+<article th:each="item : ${favorites}"><h2><a th:href="@{/mods/{id}(id=${item.id()})}" th:text="${item.title()}"></a></h2><p><span th:text="${item.game()}"></span> · <span th:text="${item.author()}"></span></p><a th:href="@{/community/mods/{id}(id=${item.id()})}">Дневник разработки</a><hr></article>
+</main><footer th:replace="~{layout :: footer}"></footer></body></html>
