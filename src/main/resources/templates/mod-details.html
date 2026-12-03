@@ -7,8 +7,11 @@
 <body>
 <a th:href="@{/}">Главная</a>
 <a th:href="@{/mods}">Каталог</a>
+<a th:if="${authenticated}" th:href="@{/dashboard}">Личный кабинет</a>
 
 <h1 th:text="${modification.title}"></h1>
+<p th:if="${editSuccess}" th:text="${editSuccess}" style="color: green"></p>
+<p th:if="${authenticated and !canDonate}"><a th:href="@{/author/mods/{id}/edit(id=${modification.id})}">Редактировать модификацию</a></p>
 <p>Игра: <strong th:text="${modification.game.name}"></strong></p>
 <p>Автор: <strong th:text="${modification.author.username}"></strong></p>
 <h2>Описание</h2>
