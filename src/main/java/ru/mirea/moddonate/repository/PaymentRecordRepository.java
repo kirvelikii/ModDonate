@@ -47,4 +47,13 @@ public interface PaymentRecordRepository extends JpaRepository<PaymentRecord, Lo
             order by p.createdAt desc, p.id desc
             """)
     List<PaymentRecord> findAllForAdmin();
+    @Query("""
+            select sum(d.amount) from PaymentRecord p join p.donation d
+            where d.modification.id = :modificationId and d.donor.id = :donorId
+            and p.status = :status
+            """)
+    BigDecimal sumByModificationAndDonorAndStatus(
+            @Param("modificationId") Long modificationId,
+            @Param("donorId") Long donorId,
+            @Param("status") PaymentStatus status);
 }

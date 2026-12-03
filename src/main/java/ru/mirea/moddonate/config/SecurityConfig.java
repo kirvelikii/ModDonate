@@ -2,6 +2,7 @@ package ru.mirea.moddonate.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -13,52 +14,24 @@ import ru.mirea.moddonate.repository.UserRepository;
 
 @Configuration
 public class SecurityConfig {
-
-    @Bean
-    public PasswordEncoder passwordEncoder() {
-        return new BCryptPasswordEncoder();
-    }
-
-    @Bean
-    public UserDetailsService userDetailsService(
-            UserRepository userRepository) {
-
+    @Bean public PasswordEncoder passwordEncoder() { return new BCryptPasswordEncoder(); }
+    @Bean public UserDetailsService userDetailsService(UserRepository userRepository) {
         return username -> userRepository.findByUsername(username)
-                .map(user -> User.withUsername(user.getUsername())
-                        .password(user.getPasswordHash())
-                        .roles(user.getRole().name())
-                        .build())
-                .orElseThrow(() ->
-                        new UsernameNotFoundException(
-                                "Пользователь не найден"));
+                .map(user -> User.withUsername(user.getUsername()).password(user.getPasswordHash())
+                        .roles(user.getRole().name()).build())
+                .orElseThrow(() -> new UsernameNotFoundException("Пользователь не найден"));
     }
-
-    @Bean
-    public SecurityFilterChain securityFilterChain(
-            HttpSecurity http) throws Exception {
-
-        http
-                .authorizeHttpRequests(auth -> auth
-                        .requestMatchers(
-                                "/", "/register", "/login",
-                                "/css/**", "/error",
-                                "/mods", "/mods/*"
-                        ).permitAll()
-                        .requestMatchers("/admin/**").hasRole("ADMIN")
-                        .requestMatchers("/author/**")
-                        .hasAnyRole("AUTHOR", "ADMIN")
-                        .anyRequest().authenticated()
-                )
-                .formLogin(form -> form
-                        .loginPage("/login")
-                        .defaultSuccessUrl("/", true)
-                        .permitAll()
-                )
-                .logout(logout -> logout
-                        .logoutSuccessUrl("/")
-                        .permitAll()
-                );
-
+    @Bean public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+        http.authorizeHttpRequests(auth -> auth
+                .requestMatchers("/", "/register", "/login", "/css/**", "/error", "/mods", "/mods/*").permitAll()
+                // Публичный маршрут: доступ к конкретному файлу проверяется в MediaService.
+                .requestMatchers(HttpMethod.GET, "/media/**").permitAll()
+                .requestMatchers(HttpMethod.HEAD, "/media/**").permitAll()
+                .requestMatchers("/admin/**").hasRole("ADMIN")
+                .requestMatchers("/author/**").hasAnyRole("AUTHOR", "ADMIN")
+                .anyRequest().authenticated())
+            .formLogin(form -> form.loginPage("/login").defaultSuccessUrl("/", true).permitAll())
+            .logout(logout -> logout.logoutSuccessUrl("/").permitAll());
         return http.build();
     }
 }

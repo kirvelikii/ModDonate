@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="referrer" content="no-referrer"><title>Материалы — ModDonate</title></head>
+<body>
+<nav><a th:href="@{/mods/{id}(id=${modificationId})}">Назад к модификации</a> · <a th:href="@{/dashboard}">Личный кабинет</a></nav>
+<h1>Управление файлами и изображениями</h1>
+<p th:if="${mediaSuccess}" th:text="${mediaSuccess}" style="color:green"></p>
+<p th:if="${mediaError}" th:text="${mediaError}" style="color:red"></p>
+<h2>Загрузить файл мода</h2>
+<p>До 50 МБ, максимум 30 файлов. ZIP, JAR, 7z, RAR, PAK, MCPACK, MCADDON, TAR, GZ.</p>
+<form method="post" enctype="multipart/form-data" th:action="@{/author/mods/{id}/media/upload(id=${modificationId})}">
+    <p><label>Файл <input type="file" name="file" accept=".zip,.jar,.7z,.rar,.pak,.mcpack,.mcaddon,.tar,.gz" required></label></p>
+    <p><label>Версия <input name="version" maxlength="60" placeholder="1.0.0"></label></p>
+    <p><label>Описание <textarea name="description" maxlength="1000"></textarea></label></p>
+    <p><label>Доступ <select name="mode"><option value="PUBLIC">Доступно всем</option>
+<option value="REGISTERED">Для зарегистрированных</option>
+<option value="SUPPORTERS">Для поддержавших</option>
+<option value="MINIMUM">За определённую сумму</option>
+<option value="LINK">По секретной ссылке</option></select></label></p>
+    <p><label>Порог, ₽ (только для режима за сумму) <input name="minimum" type="number" min="1" max="9999999999.99" step="0.01"></label></p>
+    <button type="submit">Загрузить файл</button>
+</form>
+<h2>Загрузить изображение</h2>
+<p>PNG или JPEG до 5 МБ, максимум 10 изображений. Первое автоматически станет обложкой.</p>
+<form method="post" enctype="multipart/form-data" th:action="@{/author/mods/{id}/media/upload(id=${modificationId})}">
+    <input type="hidden" name="image" value="true">
+    <input type="file" name="file" accept="image/png,image/jpeg" required>
+    <button type="submit">Загрузить изображение</button>
+</form>
+<h2>Загруженные материалы</h2>
+<p th:if="${#lists.isEmpty(materials)}">Материалов пока нет.</p>
+<article th:each="item : ${materials}">
+    <h3 th:text="${item.originalName}"></h3>
+    <p><a th:href="@{/media/files/{id}(id=${item.id})}">Открыть файл</a></p>
+    <div th:if="${item.image}">
+        <img th:src="@{/media/files/{id}(id=${item.id})}" alt="Изображение" style="max-width:240px;max-height:160px">
+        <p th:if="${item.cover}">Текущая обложка</p>
+        <form th:unless="${item.cover}" method="post" th:action="@{/author/mods/{id}/media/{fileId}/cover(id=${modificationId},fileId=${item.id})}"><button type="submit">Сделать обложкой</button></form>
+    </div>
+    <div th:unless="${item.image}">
+        <p>Версия: <span th:text="${item.versionLabel}"></span></p>
+        <p th:text="${item.description}"></p>
+        <form method="post" th:action="@{/author/mods/{id}/media/{fileId}/access(id=${modificationId},fileId=${item.id})}">
+            <label>Доступ <select name="mode"><option value="PUBLIC" th:selected="${item.accessMode.name() == 'PUBLIC'}">Доступно всем</option>
+<option value="REGISTERED" th:selected="${item.accessMode.name() == 'REGISTERED'}">Для зарегистрированных</option>
+<option value="SUPPORTERS" th:selected="${item.accessMode.name() == 'SUPPORTERS'}">Для поддержавших</option>
+<option value="MINIMUM" th:selected="${item.accessMode.name() == 'MINIMUM'}">За определённую сумму</option>
+<option value="LINK" th:selected="${item.accessMode.name() == 'LINK'}">По секретной ссылке</option></select></label>
+            <label>Порог, ₽ <input name="minimum" type="number" min="1" max="9999999999.99" step="0.01" th:value="${item.minimumAmount.signum() > 0 ? item.minimumAmount : ''}"></label>
+            <button type="submit">Изменить доступ</button>
+        </form>
+        <div th:if="${item.shareToken != null}">
+            <p>Секретная ссылка (копируйте адрес ссылки, не публикуйте его без необходимости): <a th:href="@{/media/shared/{token}(token=${item.shareToken})}" rel="noreferrer">Скачать по ссылке</a></p>
+            <form method="post" th:action="@{/author/mods/{id}/media/{fileId}/rotate(id=${modificationId},fileId=${item.id})}"><button type="submit">Отозвать старую ссылку и создать новую</button></form>
+        </div>
+    </div>
+    <form method="post" th:action="@{/author/mods/{id}/media/{fileId}/delete(id=${modificationId},fileId=${item.id})}" onsubmit="return confirm('Удалить материал?')"><button type="submit">Удалить</button></form>
+    <hr>
+</article>
+</body></html>

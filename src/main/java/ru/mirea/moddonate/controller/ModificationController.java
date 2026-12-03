@@ -14,6 +14,8 @@ import ru.mirea.moddonate.model.Modification;
 import ru.mirea.moddonate.service.DonationService;
 import ru.mirea.moddonate.service.CatalogService;
 import ru.mirea.moddonate.service.ModificationService;
+import ru.mirea.moddonate.service.MediaService;
+import java.util.List;
 
 import java.math.BigDecimal;
 import java.security.Principal;
@@ -23,19 +25,23 @@ public class ModificationController {
     private final ModificationService modificationService;
     private final DonationService donationService;
     private final CatalogService catalogService;
+    private final MediaService mediaService;
 
     public ModificationController(ModificationService modificationService,
-                                  DonationService donationService, CatalogService catalogService) {
+                                  DonationService donationService, CatalogService catalogService, MediaService mediaService) {
         this.modificationService = modificationService;
         this.donationService = donationService;
         this.catalogService = catalogService;
+        this.mediaService = mediaService;
     }
 
     @GetMapping("/mods")
     public String catalog(Model model, HttpServletRequest request,
                           @RequestParam(name = "q", defaultValue = "") String q,
                           @RequestParam(name = "gameId", defaultValue = "0") Long gameId) {
-        model.addAttribute("mods", catalogService.search(q, gameId));
+        List<Modification> modifications = catalogService.search(q, gameId);
+        model.addAttribute("mods", modifications);
+        model.addAttribute("withCover", mediaService.modificationsWithImages());
         model.addAttribute("games", modificationService.findAllGames());
         model.addAttribute("q", q);
         model.addAttribute("selectedGameId", gameId);
@@ -62,6 +68,10 @@ public class ModificationController {
         model.addAttribute("authenticated", authenticated);
         model.addAttribute("canDonate", canDonate);
         model.addAttribute("donationForm", new DonationDto());
+        String username = principal == null ? null : principal.getName();
+        model.addAttribute("mediaFiles", mediaService.files(id, username));
+        model.addAttribute("mediaImages", mediaService.images(id));
+        model.addAttribute("canManageMedia", mediaService.canManage(id, username));
         return "mod-details";
     }
 

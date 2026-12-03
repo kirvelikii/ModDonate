@@ -11,9 +11,16 @@
 
 <h1 th:text="${modification.title}"></h1>
 <p th:if="${editSuccess}" th:text="${editSuccess}" style="color: green"></p>
-<p th:if="${authenticated and !canDonate}"><a th:href="@{/author/mods/{id}/edit(id=${modification.id})}">Редактировать модификацию</a></p>
+<p th:if="${canManageMedia}"><a th:href="@{/author/mods/{id}/edit(id=${modification.id})}">Редактировать модификацию</a></p>
 <p>Игра: <strong th:text="${modification.game.name}"></strong></p>
 <p>Автор: <strong th:text="${modification.author.username}"></strong></p>
+<p th:if="${canManageMedia}"><a th:href="@{/author/mods/{id}/media(id=${modification.id})}">Управление файлами и изображениями</a></p>
+<section th:unless="${#lists.isEmpty(mediaImages)}">
+    <h2>Изображения</h2>
+    <a th:each="imageId : ${mediaImages}" th:href="@{/media/files/{id}(id=${imageId})}">
+        <img th:src="@{/media/files/{id}(id=${imageId})}" alt="Скриншот модификации" style="max-width:320px;max-height:220px;object-fit:contain" loading="lazy">
+    </a>
+</section>
 <h2>Описание</h2>
 <p th:text="${modification.description}" style="white-space: pre-wrap"></p>
 
@@ -46,5 +53,16 @@
 </div>
 <p th:unless="${authenticated}"><a th:href="@{/login}">Войдите</a>, чтобы поддержать автора.</p>
 <p th:if="${authenticated and !canDonate}">Нельзя поддерживать собственную модификацию.</p>
+<h2>Файлы модификации</h2>
+<p th:if="${#lists.isEmpty(mediaFiles)}">Опубликованных файлов пока нет.</p>
+<article th:each="item : ${mediaFiles}">
+    <h3 th:text="${item.name()}"></h3>
+    <p th:unless="${#strings.isEmpty(item.versionLabel())}">Версия: <span th:text="${item.versionLabel()}"></span></p>
+    <p th:text="${item.description()}"></p>
+    <p><span th:text="${item.sizeBytes()}"></span> байт · <span th:text="${item.accessLabel()}"></span></p>
+    <a th:if="${item.allowed()}" th:href="@{/media/files/{id}(id=${item.id()})}">Скачать</a>
+    <p th:unless="${item.allowed()}">Доступ закрыт. <a th:unless="${authenticated}" th:href="@{/login}">Войти</a></p>
+    <hr>
+</article>
 </body>
 </html>

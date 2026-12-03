@@ -20,6 +20,8 @@
 <hr>
 <p th:if="${#lists.isEmpty(mods)}">Модификации не найдены.</p>
 <article th:each="modification : ${mods}">
+    <a th:if="${withCover.contains(modification.id)}" th:href="@{/mods/{id}(id=${modification.id})}"><img th:src="@{/media/cover/{id}(id=${modification.id})}" alt="Обложка" style="width:240px;height:135px;object-fit:cover" loading="lazy"></a>
+    <div th:unless="${withCover.contains(modification.id)}" style="width:240px;height:135px;background:#ddd;display:grid;place-items:center">Нет обложки</div>
     <h2 th:text="${modification.title}"></h2>
     <p>Игра: <span th:text="${modification.game.name}"></span></p>
     <p>Автор: <span th:text="${modification.author.username}"></span></p>
