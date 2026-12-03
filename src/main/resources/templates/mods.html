@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Каталог — ModDonate</title>
+</head>
+<body>
+
+<h1>Каталог игровых модификаций</h1>
+
+<a href="/">Главная</a>
+
+<div th:if="${canCreate}">
+    <p>
+        <a href="/author/mods/new">
+            Добавить модификацию
+        </a>
+    </p>
+</div>
+
+<hr>
+
+<p th:if="${#lists.isEmpty(mods)}">
+    Модификаций пока нет.
+</p>
+
+<div th:each="modification : ${mods}">
+
+    <h2 th:text="${modification.title}"></h2>
+
+    <p>
+        Игра:
+        <span th:text="${modification.game.name}"></span>
+    </p>
+
+    <p>
+        Автор:
+        <span th:text="${modification.author.username}"></span>
+    </p>
+
+    <p>
+        Цель сбора:
+        <span th:text="${modification.goalAmount}"></span> ₽
+    </p>
+
+    <a th:href="@{/mods/{id}(id=${modification.id})}">
+        Подробнее
+    </a>
+
+    <hr>
+
+</div>
+
+</body>
+</html>

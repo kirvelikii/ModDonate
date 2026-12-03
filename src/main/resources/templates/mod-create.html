@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Новая модификация — ModDonate</title>
+</head>
+<body>
+
+<h1>Добавление модификации</h1>
+
+<p th:if="${error}" th:text="${error}"
+   style="color: red"></p>
+
+<form th:action="@{/author/mods/new}"
+      th:object="${form}" method="post">
+
+    <p>
+        <label>Название модификации</label><br>
+        <input type="text" th:field="*{title}" required>
+        <span th:errors="*{title}" style="color: red"></span>
+    </p>
+
+    <p>
+        <label>Игра</label><br>
+
+        <select th:field="*{gameId}" required>
+            <option value="">Выберите игру</option>
+            <option th:each="game : ${games}"
+                    th:value="${game.id}"
+                    th:text="${game.name}">
+            </option>
+        </select>
+
+        <span th:errors="*{gameId}"
+              style="color: red"></span>
+    </p>
+
+    <p>
+        <label>Описание</label><br>
+        <textarea th:field="*{description}"
+                  rows="6" cols="50" required></textarea>
+        <span th:errors="*{description}"
+              style="color: red"></span>
+    </p>
+
+    <p>
+        <label>Цель сбора (руб.)</label><br>
+        <input type="number" th:field="*{goalAmount}"
+               min="1" step="0.01" required>
+        <span th:errors="*{goalAmount}"
+              style="color: red"></span>
+    </p>
+
+    <button type="submit">Создать модификацию</button>
+
+</form>
+
+<p><a href="/mods">Вернуться в каталог</a></p>
+
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${mod.title} + ' — ModDonate'"></title>
+</head>
+<body>
+
+<a href="/">Главная</a>
+<a href="/mods">Каталог</a>
+
+<h1 th:text="${mod.title}"></h1>
+
+<p>
+    Игра:
+    <strong th:text="${mod.game.name}"></strong>
+</p>
+
+<p>
+    Автор:
+    <strong th:text="${mod.author.username}"></strong>
+</p>
+
+<h2>Описание</h2>
+
+<p th:text="${mod.description}"
+   style="white-space: pre-wrap"></p>
+
+<h2>Сбор пожертвований</h2>
+
+<p>
+    Цель:
+    <strong th:text="${mod.goalAmount}"></strong> ₽
+</p>
+
+<p>Функция пожертвований появится позже.</p>
+
+</body>
+</html>

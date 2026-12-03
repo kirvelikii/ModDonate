@@ -41,9 +41,12 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(
                                 "/", "/register", "/login",
-                                "/css/**", "/error"
+                                "/css/**", "/error",
+                                "/mods", "/mods/*"
                         ).permitAll()
                         .requestMatchers("/admin/**").hasRole("ADMIN")
+                        .requestMatchers("/author/**")
+                        .hasAnyRole("AUTHOR", "ADMIN")
                         .anyRequest().authenticated()
                 )
                 .formLogin(form -> form
