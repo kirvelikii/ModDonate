@@ -6,7 +6,7 @@
 </head>
 <body>
 <nav><a th:href="@{/}">Главная</a> | <a th:href="@{/mods}">Каталог</a> | <a th:href="@{/profiles}">Пользователи</a>
-<span th:if="${socialCounts != null}"> | <a th:href="@{/messages}">Сообщения (<span th:text="${socialCounts.messages()}"></span>)</a> | <a th:href="@{/notifications}">Уведомления (<span th:text="${socialCounts.notices()}"></span>)</a> | <a th:href="@{/dashboard}">Личный кабинет</a></span>
+<span th:if="${socialCounts != null}"> | <a th:href="@{/messages}">Сообщения (<span th:text="${socialCounts.messages()}"></span>)</a> | <a th:href="@{/notifications}">Уведомления (<span th:text="${socialCounts.notices()}"></span>)</a> | <a th:href="@{/favorites}">Избранное</a> | <a th:href="@{/dashboard}">Личный кабинет</a></span>
 <span th:unless="${socialCounts != null}"> | <a th:href="@{/login}">Войти</a></span></nav>
 <h1>Личный кабинет</h1>
 <p th:if="${admin}"><a th:href="@{/admin}">Панель администратора</a></p>

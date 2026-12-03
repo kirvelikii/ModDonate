@@ -87,7 +87,7 @@ public class SocialService {
     @Transactional(readOnly=true)
     public List<NoticeRow> notifications(String username){
         return notices.findByRecipientIdOrderByCreatedAtDescIdDesc(me(username).getId()).stream()
-                .map(n->new NoticeRow(n.getText(),("MESSAGE".equals(n.getKind())?"/messages/":"/mods/")+n.getTargetId(),n.getCreatedAt(),n.getReadAt()!=null)).toList();
+                .map(n->new NoticeRow(n.getText(),("MESSAGE".equals(n.getKind())?"/messages/":("POST".equals(n.getKind())?"/community/mods/":"/mods/"))+n.getTargetId(),n.getCreatedAt(),n.getReadAt()!=null)).toList();
     }
     @Transactional
     public void markNotificationsRead(String username){notices.markAllRead(me(username).getId(),LocalDateTime.now());}

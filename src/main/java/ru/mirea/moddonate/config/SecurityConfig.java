@@ -24,6 +24,7 @@ public class SecurityConfig {
     @Bean public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http.authorizeHttpRequests(auth -> auth
                 .requestMatchers("/", "/register", "/login", "/css/**", "/error", "/mods", "/mods/*", "/profiles", "/profiles/*").permitAll()
+                .requestMatchers(HttpMethod.GET, "/community/mods/*").permitAll()
                 // Публичный маршрут: доступ к конкретному файлу проверяется в MediaService.
                 .requestMatchers(HttpMethod.GET, "/media/**").permitAll()
                 .requestMatchers(HttpMethod.HEAD, "/media/**").permitAll()

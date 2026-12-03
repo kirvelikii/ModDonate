@@ -6,7 +6,7 @@
 </head>
 <body>
 <nav><a th:href="@{/}">Главная</a> | <a th:href="@{/mods}">Каталог</a> | <a th:href="@{/profiles}">Пользователи</a>
-<span th:if="${socialCounts != null}"> | <a th:href="@{/messages}">Сообщения (<span th:text="${socialCounts.messages()}"></span>)</a> | <a th:href="@{/notifications}">Уведомления (<span th:text="${socialCounts.notices()}"></span>)</a> | <a th:href="@{/dashboard}">Личный кабинет</a></span>
+<span th:if="${socialCounts != null}"> | <a th:href="@{/messages}">Сообщения (<span th:text="${socialCounts.messages()}"></span>)</a> | <a th:href="@{/notifications}">Уведомления (<span th:text="${socialCounts.notices()}"></span>)</a> | <a th:href="@{/favorites}">Избранное</a> | <a th:href="@{/dashboard}">Личный кабинет</a></span>
 <span th:unless="${socialCounts != null}"> | <a th:href="@{/login}">Войти</a></span></nav>
 
 <h1 th:text="${modification.title}"></h1>
@@ -22,6 +22,7 @@
         <img th:src="@{/media/files/{id}(id=${imageId})}" alt="Скриншот модификации" style="max-width:320px;max-height:220px;object-fit:contain" loading="lazy">
     </a>
 </section>
+<p><a th:href="@{/community/mods/{id}(id=${modification.id})}">Дневник разработки, избранное, комментарии и отзывы</a></p>
 <h2>Описание</h2>
 <p th:text="${modification.description}" style="white-space: pre-wrap"></p>
 
