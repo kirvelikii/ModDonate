@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Личные сообщения — ModDonate</title></head>
+<body>
+<nav><a th:href="@{/}">Главная</a> | <a th:href="@{/mods}">Каталог</a> | <a th:href="@{/profiles}">Пользователи</a>
+<span th:if="${socialCounts != null}"> | <a th:href="@{/messages}">Сообщения (<span th:text="${socialCounts.messages()}"></span>)</a> | <a th:href="@{/notifications}">Уведомления (<span th:text="${socialCounts.notices()}"></span>)</a> | <a th:href="@{/dashboard}">Личный кабинет</a></span>
+<span th:unless="${socialCounts != null}"> | <a th:href="@{/login}">Войти</a></span></nav>
+<h1>Личные сообщения</h1>
+<p><a th:href="@{/profiles}">Начать новый диалог</a></p>
+<p th:if="${#lists.isEmpty(threads)}">У вас пока нет диалогов.</p>
+<article th:each="thread : ${threads}">
+<h2><a th:href="@{/messages/{id}(id=${thread.peer().id()})}" th:text="${thread.peer().username()}"></a></h2>
+<p th:text="${#temporals.format(thread.lastAt(), 'dd.MM.yyyy HH:mm')}"></p>
+<p th:text="${#strings.abbreviate(thread.lastMessage(),120)}" style="white-space:pre-wrap;overflow-wrap:anywhere"></p>
+<p th:if="${thread.unread() > 0}">Непрочитанных: <strong th:text="${thread.unread()}"></strong></p><hr>
+</article>
+</body></html>

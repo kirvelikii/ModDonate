@@ -5,15 +5,16 @@
     <title th:text="${modification.title} + ' — ModDonate'">ModDonate</title>
 </head>
 <body>
-<a th:href="@{/}">Главная</a>
-<a th:href="@{/mods}">Каталог</a>
-<a th:if="${authenticated}" th:href="@{/dashboard}">Личный кабинет</a>
+<nav><a th:href="@{/}">Главная</a> | <a th:href="@{/mods}">Каталог</a> | <a th:href="@{/profiles}">Пользователи</a>
+<span th:if="${socialCounts != null}"> | <a th:href="@{/messages}">Сообщения (<span th:text="${socialCounts.messages()}"></span>)</a> | <a th:href="@{/notifications}">Уведомления (<span th:text="${socialCounts.notices()}"></span>)</a> | <a th:href="@{/dashboard}">Личный кабинет</a></span>
+<span th:unless="${socialCounts != null}"> | <a th:href="@{/login}">Войти</a></span></nav>
 
 <h1 th:text="${modification.title}"></h1>
 <p th:if="${editSuccess}" th:text="${editSuccess}" style="color: green"></p>
 <p th:if="${canManageMedia}"><a th:href="@{/author/mods/{id}/edit(id=${modification.id})}">Редактировать модификацию</a></p>
 <p>Игра: <strong th:text="${modification.game.name}"></strong></p>
-<p>Автор: <strong th:text="${modification.author.username}"></strong></p>
+<p>Автор: <a th:href="@{/profiles/{id}(id=${modification.author.id})}" th:text="${modification.author.username}"></a></p>
+<p th:if="${canDonate}"><a th:href="@{/messages/{id}(id=${modification.author.id})}">Написать автору</a></p>
 <p th:if="${canManageMedia}"><a th:href="@{/author/mods/{id}/media(id=${modification.id})}">Управление файлами и изображениями</a></p>
 <section th:unless="${#lists.isEmpty(mediaImages)}">
     <h2>Изображения</h2>

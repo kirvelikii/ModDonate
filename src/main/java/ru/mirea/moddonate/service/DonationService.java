@@ -14,15 +14,17 @@ public class DonationService {
     private final PaymentRecordRepository paymentRecordRepository;
     private final ModificationRepository modificationRepository;
     private final UserRepository userRepository;
+    private final UserNotificationRepository notifications;
 
     public DonationService(DonationRepository donationRepository,
                            PaymentRecordRepository paymentRecordRepository,
                            ModificationRepository modificationRepository,
-                           UserRepository userRepository) {
+                           UserRepository userRepository, UserNotificationRepository notifications) {
         this.donationRepository = donationRepository;
         this.paymentRecordRepository = paymentRecordRepository;
         this.modificationRepository = modificationRepository;
         this.userRepository = userRepository;
+        this.notifications = notifications;
     }
 
     @Transactional
@@ -56,6 +58,8 @@ public class DonationService {
                 new Donation(donor, modification, amount, message));
         paymentRecordRepository.save(
                 new PaymentRecord(donation, PaymentStatus.SIMULATED_SUCCESS));
+        notifications.save(new UserNotification(modification.getAuthor(), "DONATION", modification.getId(),
+                donor.getUsername() + " поддержал модификацию «" + modification.getTitle() + "» на " + amount.toPlainString() + " ₽ (демо)"));
     }
 
     @Transactional(readOnly = true)

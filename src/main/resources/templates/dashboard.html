@@ -5,7 +5,9 @@
     <title>Личный кабинет — ModDonate</title>
 </head>
 <body>
-<nav><a th:href="@{/}">Главная</a> | <a th:href="@{/mods}">Каталог</a></nav>
+<nav><a th:href="@{/}">Главная</a> | <a th:href="@{/mods}">Каталог</a> | <a th:href="@{/profiles}">Пользователи</a>
+<span th:if="${socialCounts != null}"> | <a th:href="@{/messages}">Сообщения (<span th:text="${socialCounts.messages()}"></span>)</a> | <a th:href="@{/notifications}">Уведомления (<span th:text="${socialCounts.notices()}"></span>)</a> | <a th:href="@{/dashboard}">Личный кабинет</a></span>
+<span th:unless="${socialCounts != null}"> | <a th:href="@{/login}">Войти</a></span></nav>
 <h1>Личный кабинет</h1>
 <p th:if="${admin}"><a th:href="@{/admin}">Панель администратора</a></p>
 <p>Пользователь: <strong th:text="${username}"></strong></p>
@@ -22,7 +24,7 @@
     <tr th:each="payment : ${sent}">
         <td th:text="${#temporals.format(payment.createdAt, 'dd.MM.yyyy HH:mm')}"></td>
         <td><a th:href="@{/mods/{id}(id=${payment.donation.modification.id})}" th:text="${payment.donation.modification.title}"></a></td>
-        <td th:text="${payment.donation.modification.author.username}"></td>
+        <td><a th:href="@{/profiles/{id}(id=${payment.donation.modification.author.id})}" th:text="${payment.donation.modification.author.username}"></a></td>
         <td th:text="${payment.donation.amount}"></td>
         <td th:text="${payment.donation.message}"></td>
         <td>Учтено (демо)</td>
@@ -57,7 +59,7 @@
         <tr th:each="payment : ${received}">
             <td th:text="${#temporals.format(payment.createdAt, 'dd.MM.yyyy HH:mm')}"></td>
             <td><a th:href="@{/mods/{id}(id=${payment.donation.modification.id})}" th:text="${payment.donation.modification.title}"></a></td>
-            <td th:text="${payment.donation.donor.username}"></td>
+            <td><a th:href="@{/profiles/{id}(id=${payment.donation.donor.id})}" th:text="${payment.donation.donor.username}"></a> · <a th:href="@{/messages/{id}(id=${payment.donation.donor.id})}">Написать</a></td>
             <td th:text="${payment.donation.amount}"></td>
             <td th:text="${payment.donation.message}"></td>
             <td>Учтено (демо)</td>
