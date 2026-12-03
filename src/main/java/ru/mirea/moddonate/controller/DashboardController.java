@@ -1,5 +1,6 @@
 package ru.mirea.moddonate.controller;
 
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -15,10 +16,11 @@ public class DashboardController {
     }
 
     @GetMapping("/dashboard")
-    public String dashboard(Principal principal, Model model) {
+    public String dashboard(Principal principal, Model model, HttpServletRequest request) {
         if (principal == null) return "redirect:/login";
         var data = dashboardService.load(principal.getName());
         model.addAttribute("username", data.username());
+        model.addAttribute("admin", request.isUserInRole("ADMIN"));
         model.addAttribute("author", data.author());
         model.addAttribute("sent", data.sent());
         model.addAttribute("received", data.received());

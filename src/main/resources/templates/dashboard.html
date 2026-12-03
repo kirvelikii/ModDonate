@@ -7,6 +7,7 @@
 <body>
 <nav><a th:href="@{/}">Главная</a> | <a th:href="@{/mods}">Каталог</a></nav>
 <h1>Личный кабинет</h1>
+<p th:if="${admin}"><a th:href="@{/admin}">Панель администратора</a></p>
 <p>Пользователь: <strong th:text="${username}"></strong></p>
 <form th:action="@{/logout}" method="post"><button type="submit">Выйти</button></form>
 <p>Все суммы относятся к демонстрационным платежам.</p>

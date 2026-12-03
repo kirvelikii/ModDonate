@@ -30,7 +30,7 @@ public class ModificationEditService {
         }
         Modification modification = modificationRepository.findById(id)
                 .orElseThrow(() -> new NoSuchElementException("Модификация не найдена"));
-        if (!modification.getAuthor().getId().equals(user.getId())) {
+        if (user.getRole() != Role.ADMIN && !modification.getAuthor().getId().equals(user.getId())) {
             throw new AccessDeniedException("Нельзя редактировать чужую модификацию");
         }
         return modification;

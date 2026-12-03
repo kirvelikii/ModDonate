@@ -1,55 +1,30 @@
 <!DOCTYPE html>
 <html lang="ru" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>Каталог — ModDonate</title>
-</head>
+<head><meta charset="UTF-8"><title>Каталог — ModDonate</title></head>
 <body>
-
+<nav><a th:href="@{/}">Главная</a></nav>
 <h1>Каталог игровых модификаций</h1>
-
-<a href="/">Главная</a>
-
-<div th:if="${canCreate}">
-    <p>
-        <a href="/author/mods/new">
-            Добавить модификацию
-        </a>
-    </p>
-</div>
-
+<p th:if="${canCreate}"><a th:href="@{/author/mods/new}">Добавить модификацию</a></p>
+<form th:action="@{/mods}" method="get">
+    <label for="q">Поиск</label>
+    <input id="q" name="q" type="search" th:value="${q}" placeholder="Название или описание">
+    <label for="gameId">Игра</label>
+    <select id="gameId" name="gameId">
+        <option value="0" th:selected="${selectedGameId == 0}">Все игры</option>
+        <option th:each="game : ${games}" th:value="${game.id}" th:text="${game.name}"
+                th:selected="${game.id == selectedGameId}"></option>
+    </select>
+    <button type="submit">Найти</button> <a th:href="@{/mods}">Сбросить</a>
+</form>
+<p>Найдено: <span th:text="${#lists.size(mods)}"></span></p>
 <hr>
-
-<p th:if="${#lists.isEmpty(mods)}">
-    Модификаций пока нет.
-</p>
-
-<div th:each="modification : ${mods}">
-
+<p th:if="${#lists.isEmpty(mods)}">Модификации не найдены.</p>
+<article th:each="modification : ${mods}">
     <h2 th:text="${modification.title}"></h2>
-
-    <p>
-        Игра:
-        <span th:text="${modification.game.name}"></span>
-    </p>
-
-    <p>
-        Автор:
-        <span th:text="${modification.author.username}"></span>
-    </p>
-
-    <p>
-        Цель сбора:
-        <span th:text="${modification.goalAmount}"></span> ₽
-    </p>
-
-    <a th:href="@{/mods/{id}(id=${modification.id})}">
-        Подробнее
-    </a>
-
+    <p>Игра: <span th:text="${modification.game.name}"></span></p>
+    <p>Автор: <span th:text="${modification.author.username}"></span></p>
+    <p>Цель сбора: <span th:text="${modification.goalAmount}"></span> ₽</p>
+    <a th:href="@{/mods/{id}(id=${modification.id})}">Подробнее</a>
     <hr>
-
-</div>
-
-</body>
-</html>
+</article>
+</body></html>

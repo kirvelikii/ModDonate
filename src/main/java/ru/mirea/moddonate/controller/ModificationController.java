@@ -12,6 +12,7 @@ import ru.mirea.moddonate.dto.DonationDto;
 import ru.mirea.moddonate.dto.ModificationDto;
 import ru.mirea.moddonate.model.Modification;
 import ru.mirea.moddonate.service.DonationService;
+import ru.mirea.moddonate.service.CatalogService;
 import ru.mirea.moddonate.service.ModificationService;
 
 import java.math.BigDecimal;
@@ -21,16 +22,23 @@ import java.security.Principal;
 public class ModificationController {
     private final ModificationService modificationService;
     private final DonationService donationService;
+    private final CatalogService catalogService;
 
     public ModificationController(ModificationService modificationService,
-                                  DonationService donationService) {
+                                  DonationService donationService, CatalogService catalogService) {
         this.modificationService = modificationService;
         this.donationService = donationService;
+        this.catalogService = catalogService;
     }
 
     @GetMapping("/mods")
-    public String catalog(Model model, HttpServletRequest request) {
-        model.addAttribute("mods", modificationService.findAll());
+    public String catalog(Model model, HttpServletRequest request,
+                          @RequestParam(name = "q", defaultValue = "") String q,
+                          @RequestParam(name = "gameId", defaultValue = "0") Long gameId) {
+        model.addAttribute("mods", catalogService.search(q, gameId));
+        model.addAttribute("games", modificationService.findAllGames());
+        model.addAttribute("q", q);
+        model.addAttribute("selectedGameId", gameId);
         model.addAttribute("canCreate", request.isUserInRole("AUTHOR")
                 || request.isUserInRole("ADMIN"));
         return "mods";

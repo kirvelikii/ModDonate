@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Администрирование — ModDonate</title></head>
+<body>
+<nav><a th:href="@{/}">Главная</a> | <a th:href="@{/dashboard}">Личный кабинет</a> | <a th:href="@{/mods}">Каталог</a></nav>
+<h1>Панель администратора</h1>
+<p th:if="${success}" th:text="${success}" style="color: green"></p>
+<p th:if="${error}" th:text="${error}" style="color: red"></p>
+<h2>Статистика системы</h2>
+<p>Пользователи: <strong th:text="${#lists.size(users)}"></strong></p>
+<p>Игры: <strong th:text="${#lists.size(games)}"></strong></p>
+<p>Модификации: <strong th:text="${#lists.size(mods)}"></strong></p>
+<p>Платёжные записи: <strong th:text="${#lists.size(payments)}"></strong></p>
+<p>Всего учтено пожертвований: <strong th:text="${total}"></strong> ₽ (демо)</p>
+<hr>
+<h2>Пользователи</h2>
+<table border="1" cellpadding="7">
+<thead><tr><th>ID</th><th>Логин</th><th>Почта</th><th>Роль</th><th>Действие</th></tr></thead>
+<tbody><tr th:each="account : ${users}">
+<td th:text="${account.id}"></td><td th:text="${account.username}"></td><td th:text="${account.email}"></td>
+<td th:text="${account.role}"></td>
+<td><form th:if="${account.role.name() == 'DONOR'}" th:action="@{/admin/users/{id}/promote(id=${account.id})}" method="post"><button type="submit">Назначить автором</button></form></td>
+</tr></tbody></table>
+<hr>
+<h2>Игры</h2>
+<form th:action="@{/admin/games}" method="post">
+<label for="gameName">Название игры</label><input id="gameName" name="name" type="text" maxlength="150" required>
+<button type="submit">Добавить игру</button>
+</form>
+<ul><li th:each="game : ${games}" th:text="${game.name}"></li></ul>
+<hr>
+<h2>Модификации</h2>
+<p th:if="${#lists.isEmpty(mods)}">Модификаций пока нет.</p>
+<table th:unless="${#lists.isEmpty(mods)}" border="1" cellpadding="7">
+<thead><tr><th>Название</th><th>Игра</th><th>Автор</th><th>Цель, ₽</th><th>Действие</th></tr></thead>
+<tbody><tr th:each="modification : ${mods}">
+<td><a th:href="@{/mods/{id}(id=${modification.id})}" th:text="${modification.title}"></a></td>
+<td th:text="${modification.game.name}"></td><td th:text="${modification.author.username}"></td><td th:text="${modification.goalAmount}"></td>
+<td><a th:href="@{/author/mods/{id}/edit(id=${modification.id})}">Редактировать</a></td>
+</tr></tbody></table>
+<hr>
+<h2>Платёжные операции</h2>
+<p>Все операции демонстрационные.</p>
+<p th:if="${#lists.isEmpty(payments)}">Платёжных записей пока нет.</p>
+<table th:unless="${#lists.isEmpty(payments)}" border="1" cellpadding="7">
+<thead><tr><th>ID</th><th>Дата</th><th>Донатер</th><th>Модификация</th><th>Автор</th><th>Сумма, ₽</th><th>Статус</th></tr></thead>
+<tbody><tr th:each="payment : ${payments}">
+<td th:text="${payment.id}"></td><td th:text="${#temporals.format(payment.createdAt, 'dd.MM.yyyy HH:mm')}"></td>
+<td th:text="${payment.donation.donor.username}"></td><td th:text="${payment.donation.modification.title}"></td>
+<td th:text="${payment.donation.modification.author.username}"></td><td th:text="${payment.donation.amount}"></td><td th:text="${payment.status}"></td>
+</tr></tbody></table>
+</body></html>

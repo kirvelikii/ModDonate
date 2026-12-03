@@ -41,4 +41,10 @@ public interface PaymentRecordRepository extends JpaRepository<PaymentRecord, Lo
     List<PaymentRecord> findReceivedByUser(
             @Param("userId") Long userId,
             @Param("status") PaymentStatus status);
+    @Query("""
+            select p from PaymentRecord p join fetch p.donation d
+            join fetch d.modification m join fetch m.author join fetch d.donor
+            order by p.createdAt desc, p.id desc
+            """)
+    List<PaymentRecord> findAllForAdmin();
 }
