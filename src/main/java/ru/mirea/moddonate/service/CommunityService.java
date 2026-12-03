@@ -25,6 +25,19 @@ public class CommunityService {
     public record PostRow(Long id,String title,String body,String accessLabel,boolean allowed,boolean canDelete,LocalDateTime createdAt){}
     public record FeedbackRow(Long id,Long userId,String username,String body,int rating,boolean canDelete,LocalDateTime createdAt){}
     public record FavoriteRow(Long id,String title,String game,String author){}
+    public record RatingSummary(double average, long count){}
+
+    @Transactional(readOnly = true)
+    public Map<Long, RatingSummary> catalogRatings(List<Long> ids) {
+        Map<Long, RatingSummary> result = new HashMap<>();
+        if (ids.isEmpty()) return result;
+        for (Long id : ids) result.put(id, new RatingSummary(0, 0));
+        for (Object[] row : reviews.summarizeByModificationIds(ids)) {
+            result.put((Long) row[0], new RatingSummary(
+                    ((Number) row[1]).doubleValue(), ((Number) row[2]).longValue()));
+        }
+        return result;
+    }
     public record Page(Long id,String title,boolean loggedIn,boolean manage,boolean favorite,boolean canReview,List<PostRow> posts,List<FeedbackRow> comments,List<FeedbackRow> reviews,double average,int reviewCount,int myRating,String myReview){}
     private Modification modification(Long id){return mods.findById(id).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND));}
     private AppUser viewer(String username){return username==null?null:users.findByUsername(username).orElseThrow(()->new ResponseStatusException(HttpStatus.UNAUTHORIZED));}

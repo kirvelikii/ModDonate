@@ -44,6 +44,8 @@ public class ModificationController {
                           @RequestParam(name = "gameId", defaultValue = "0") Long gameId) {
         List<Modification> modifications = catalogService.search(q, gameId);
         model.addAttribute("mods", modifications);
+        model.addAttribute("ratingsById", communityService.catalogRatings(
+                modifications.stream().map(Modification::getId).toList()));
         java.util.Map<Long, BigDecimal> collectedById = new java.util.HashMap<>();
         java.util.Map<Long, Integer> progressById = new java.util.HashMap<>();
         for (Modification item : modifications) {
