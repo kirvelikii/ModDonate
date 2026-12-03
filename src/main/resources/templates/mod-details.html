@@ -2,38 +2,46 @@
 <html lang="ru" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title th:text="${mod.title} + ' — ModDonate'"></title>
+    <title th:text="${modification.title} + ' — ModDonate'">ModDonate</title>
 </head>
 <body>
+<a th:href="@{/}">Главная</a>
+<a th:href="@{/mods}">Каталог</a>
 
-<a href="/">Главная</a>
-<a href="/mods">Каталог</a>
-
-<h1 th:text="${mod.title}"></h1>
-
-<p>
-    Игра:
-    <strong th:text="${mod.game.name}"></strong>
-</p>
-
-<p>
-    Автор:
-    <strong th:text="${mod.author.username}"></strong>
-</p>
-
+<h1 th:text="${modification.title}"></h1>
+<p>Игра: <strong th:text="${modification.game.name}"></strong></p>
+<p>Автор: <strong th:text="${modification.author.username}"></strong></p>
 <h2>Описание</h2>
-
-<p th:text="${mod.description}"
-   style="white-space: pre-wrap"></p>
+<p th:text="${modification.description}" style="white-space: pre-wrap"></p>
 
 <h2>Сбор пожертвований</h2>
+<p>Собрано: <strong th:text="${collected}"></strong> ₽</p>
+<p>Цель: <strong th:text="${modification.goalAmount}"></strong> ₽</p>
+<progress th:value="${progress}" max="100"></progress>
+<span th:text="${progress} + '%'" ></span>
+<p th:if="${progress == 100}">Цель сбора достигнута!</p>
+<p>Все операции демонстрационные. Реальные деньги не списываются.</p>
 
-<p>
-    Цель:
-    <strong th:text="${mod.goalAmount}"></strong> ₽
-</p>
+<p th:if="${donationSuccess}" th:text="${donationSuccess}" style="color: green"></p>
+<p th:if="${donationError}" th:text="${donationError}" style="color: red"></p>
 
-<p>Функция пожертвований появится позже.</p>
-
+<div th:if="${canDonate}">
+    <h2>Поддержать автора</h2>
+    <form th:action="@{/donations/{id}(id=${modification.id})}"
+          th:object="${donationForm}" method="post">
+        <p>
+            <label for="amount">Сумма (руб.)</label><br>
+            <input id="amount" type="number" th:field="*{amount}"
+                   min="1" max="9999999999.99" step="0.01" required>
+        </p>
+        <p>
+            <label for="message">Комментарий (необязательно)</label><br>
+            <textarea id="message" th:field="*{message}" rows="4" cols="40" maxlength="500"></textarea>
+        </p>
+        <button type="submit">Отправить пожертвование</button>
+    </form>
+</div>
+<p th:unless="${authenticated}"><a th:href="@{/login}">Войдите</a>, чтобы поддержать автора.</p>
+<p th:if="${authenticated and !canDonate}">Нельзя поддерживать собственную модификацию.</p>
 </body>
 </html>
